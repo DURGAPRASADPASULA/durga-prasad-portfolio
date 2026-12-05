@@ -1,0 +1,105 @@
+"use client";
+
+import React from "react";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { RevealFrame } from "./RevealFrame";
+import { AgentTypeText } from "./AgentTypeText";
+
+export function TrackRecordSection() {
+  return (
+    <section
+      id="about"
+      className="relative border-b border-white/10 py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left column: Track Record headline + big featured metric */}
+          <div className="lg:col-span-5">
+            <RevealFrame tag="TRACK_RECORD" agentName="Scout">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-vermilion">
+                TRACK RECORD
+              </p>
+
+              <h2 className="mt-2 font-display text-5xl sm:text-6xl leading-[0.9] tracking-tight text-white uppercase">
+                <AgentTypeText
+                  text="LEARNING FAST."
+                  agent="Typeset"
+                  action="typing..."
+                  color="#10B981"
+                  textDark
+                  speedMs={28}
+                />
+                <span className="block text-vermilion">
+                  <AgentTypeText
+                    text="SHIPPING REAL."
+                    agent="Ship"
+                    action="typing..."
+                    color="#F04A23"
+                    textDark={false}
+                    delayMs={380}
+                    speedMs={28}
+                  />
+                </span>
+              </h2>
+
+              <div className="mt-8">
+                <div className="font-display text-7xl sm:text-8xl leading-none text-vermilion">
+                  {PORTFOLIO_DATA.trackRecord.featuredMetric}
+                </div>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-400">
+                  <AgentTypeText
+                    text={PORTFOLIO_DATA.trackRecord.featuredCaption}
+                    agent="Copy"
+                    action="typing..."
+                    color="#14B8A6"
+                    textDark
+                    delayMs={550}
+                    speedMs={15}
+                    stepChars={3}
+                  />
+                </p>
+              </div>
+            </RevealFrame>
+          </div>
+
+          {/* Right column: Timeline rows with orange right-edge badges */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <RevealFrame tag="TIMELINE_ROWS" agentName="Verify" delayMs={120}>
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {PORTFOLIO_DATA.trackRecord.items.map((item) => (
+                  <div
+                    key={item.title}
+                    className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded"
+                  >
+                    <div>
+                      <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-vermilion transition-colors">
+                        <AgentTypeText
+                          text={item.title}
+                          agent="Verify"
+                          action="row"
+                          color="#84CC16"
+                          textDark
+                          delayMs={200}
+                          speedMs={18}
+                          stepChars={2}
+                          showOutline={false}
+                        />
+                      </h3>
+                      <p className="mt-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+                        {item.subtitle}
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 font-display text-2xl sm:text-3xl tracking-wide text-vermilion">
+                      {item.badge}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </RevealFrame>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
