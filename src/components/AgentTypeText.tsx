@@ -36,11 +36,12 @@ export function AgentTypeText({
 
   // Reset typing animation when boot replays
   useEffect(() => {
+    setInView(false);
     setCharCount(0);
     setBadgeVisible(false);
   }, [bootCycle]);
 
-  // Trigger every time element scrolls into view (after BootLoader exits)
+  // Trigger once when element scrolls into view (after BootLoader exits)
   useEffect(() => {
     const el = containerRef.current;
     if (!el || booting) return;
@@ -50,10 +51,7 @@ export function AgentTypeText({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setInView(true);
-          } else {
-            setInView(false);
-            setCharCount(0);
-            setBadgeVisible(false);
+            observer.disconnect();
           }
         }
       },

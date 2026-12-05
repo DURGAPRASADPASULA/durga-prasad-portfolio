@@ -32,11 +32,12 @@ export function AgentRevealMedia({
 
   // Reset reveal animation when boot replays
   useEffect(() => {
+    setInView(false);
     setProgress(0);
     setBadgeVisible(false);
   }, [bootCycle]);
 
-  // Re-trigger scan reveal every time portrait scrolls into view
+  // Trigger scan reveal once when portrait scrolls into view
   useEffect(() => {
     const el = containerRef.current;
     if (!el || booting) return;
@@ -46,10 +47,7 @@ export function AgentRevealMedia({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setInView(true);
-          } else {
-            setInView(false);
-            setProgress(0);
-            setBadgeVisible(false);
+            observer.disconnect();
           }
         }
       },

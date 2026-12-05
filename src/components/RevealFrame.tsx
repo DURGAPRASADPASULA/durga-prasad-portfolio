@@ -44,11 +44,7 @@ export function RevealFrame({
                 );
               }
             }, delayMs);
-          } else {
-            if (showTimer) window.clearTimeout(showTimer);
-            if (hideTimer) window.clearTimeout(hideTimer);
-            setRevealed(false);
-            setShowWireframe(false);
+            observer.disconnect();
           }
         }
       },
