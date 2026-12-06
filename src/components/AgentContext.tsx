@@ -13,6 +13,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolio";
+import { soundEngine } from "@/lib/soundEngine";
 
 interface GitHubRepoApiItem {
   name: string;
@@ -47,6 +48,8 @@ interface AgentContextValue {
   bootCycle: number;
   agentsEnabled: boolean;
   agentsPaused: boolean;
+  soundEnabled: boolean;
+  audioUnlocked: boolean;
   toastMessage: string | null;
   projects: ProjectItem[];
   syncStatus: "static" | "syncing" | "synced";
@@ -54,6 +57,7 @@ interface AgentContextValue {
   replayBoot: () => void;
   toggleAgents: () => void;
   togglePause: () => void;
+  toggleSound: () => void;
   stopAgents: () => void;
   notify: (message: string) => void;
   syncGitHubProjects: (showToast?: boolean) => Promise<void>;
@@ -66,6 +70,8 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
   const [bootCycle, setBootCycle] = useState(0);
   const [agentsEnabled, setAgentsEnabled] = useState(true);
   const [agentsPaused, setAgentsPaused] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [audioUnlocked, setAudioUnlocked] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [projects, setProjects] = useState<ProjectItem[]>(
     PORTFOLIO_DATA.projects
@@ -238,15 +244,33 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     scheduleBootEnd();
     syncGitHubProjects(false);
+
+    const handleFirstGesture = () => {
+      soundEngine.unlock();
+      setAudioUnlocked(true);
+    };
+    window.addEventListener("pointerdown", handleFirstGesture, { once: true });
+    window.addEventListener("keydown", handleFirstGesture, { once: true });
+
     return () => {
+      window.removeEventListener("pointerdown", handleFirstGesture);
+      window.removeEventListener("keydown", handleFirstGesture);
       if (bootTimerRef.current) window.clearTimeout(bootTimerRef.current);
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
   }, [syncGitHubProjects]);
 
-  const finishBoot = () => setBooting(false);
+  const finishBoot = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    soundEngine.playChime("boot");
+    setBooting(false);
+  };
 
   const replayBoot = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    soundEngine.playChime("boot");
     setAgentsEnabled(true);
     setAgentsPaused(false);
     setBootCycle((prev) => prev + 1);
@@ -254,7 +278,26 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
     scheduleBootEnd();
   };
 
+  const toggleSound = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      soundEngine.setMuted(!next);
+      if (next) {
+        soundEngine.playChime("complete");
+        notify("Sound effects enabled");
+      } else {
+        notify("Sound effects muted");
+      }
+      return next;
+    });
+  };
+
   const toggleAgents = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    soundEngine.playUiClick();
     setAgentsEnabled((prev) => {
       const next = !prev;
       if (next) {
@@ -269,6 +312,9 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
   };
 
   const togglePause = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    soundEngine.playUiClick();
     if (!agentsEnabled) {
       setAgentsEnabled(true);
       setAgentsPaused(false);
@@ -284,6 +330,9 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
   };
 
   const stopAgents = () => {
+    soundEngine.unlock();
+    setAudioUnlocked(true);
+    soundEngine.playUiClick();
     setAgentsEnabled(false);
     setAgentsPaused(false);
     notify("Agents stopped");
@@ -296,6 +345,8 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
         bootCycle,
         agentsEnabled,
         agentsPaused,
+        soundEnabled,
+        audioUnlocked,
         toastMessage,
         projects,
         syncStatus,
@@ -303,6 +354,7 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
         replayBoot,
         toggleAgents,
         togglePause,
+        toggleSound,
         stopAgents,
         notify,
         syncGitHubProjects,
