@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useAgents } from "./AgentContext";
+import { soundEngine } from "@/lib/soundEngine";
 
 interface AgentTypeTextProps {
   text: string;
@@ -77,6 +78,10 @@ export function AgentTypeText({
     const timer = window.setTimeout(() => {
       if (charCount === 0) setBadgeVisible(true);
       const next = Math.min(text.length, charCount + stepChars);
+      const chunk = text.slice(charCount, next);
+      if (chunk.trim().length > 0) {
+        soundEngine.playTypeKey();
+      }
       setCharCount(next);
       if (next >= text.length) {
         window.setTimeout(() => setBadgeVisible(false), 420);
