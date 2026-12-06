@@ -50,19 +50,37 @@ export const PORTFOLIO_DATA = {
   portraitSrc: "/portrait.png",
   heroStats: [
     { value: "05", label: "FEATURED REPOS" },
-    { value: "01", label: "LIVE ON VERCEL" },
+    { value: "02", label: "LIVE ON VERCEL" },
     { value: "1ST", label: "YEAR B.TECH CSE" },
   ],
   workIntro:
-    "Projects from my GitHub—including AgriVeda deployed live on Vercel with TypeScript, React, Firebase, and Gemini AI alongside web and learning builds.",
+    "Projects synced automatically from my GitHub—including live production deployments on Vercel like AgriVeda and Vanamala (japmal-web.in) alongside web and AI builds.",
   workStats: [
     { value: "05.", label: "GitHub Projects" },
-    { value: "01.", label: "Live on Vercel" },
+    { value: "02.", label: "Live on Vercel" },
     { value: "03.", label: "Coding Platforms" },
   ],
   projects: [
     {
       number: "01",
+      title: "JAPMAL-WEB.IN (VANAMALA)",
+      repoName: "japmal-web.in",
+      meta: "E-COMMERCE STOREFRONT  |  VERCEL LIVE  |  2026",
+      summary:
+        "Vanamala — Authentic Karungali Malas & Sacred Japmalas storefront specializing in lab-certified Karungali ebony wood malas, 108-bead Japmalas, Nepali Rudraksha, and Pooja essentials.",
+      bullets: [
+        "Built with React 19, TypeScript, Vite, Tailwind CSS v4, and Firebase",
+        "Enhanced with GSAP motion sequences and Lenis smooth scrolling",
+        "Deployed live on Vercel at japmal-webin.vercel.app",
+      ],
+      stack: ["TypeScript", "React 19", "Firebase", "GSAP", "Tailwind CSS"],
+      categories: ["all", "live", "typescript"],
+      liveUrl: "https://japmal-webin.vercel.app",
+      codeUrl: "https://github.com/DURGAPRASADPASULA/japmal-web.in",
+      year: "2026",
+    },
+    {
+      number: "02",
       title: "AGRIVEDA",
       repoName: "agirvedha",
       meta: "FULL-STACK AI PORTAL  |  VERCEL LIVE  |  NOV 2026",
@@ -80,7 +98,7 @@ export const PORTFOLIO_DATA = {
       year: "2026",
     },
     {
-      number: "02",
+      number: "03",
       title: "TRADE-BIGINERR",
       repoName: "Trade-biginerr",
       meta: "LEARNING RESOURCE  |  GITHUB  |  NOV 2026",
@@ -94,23 +112,6 @@ export const PORTFOLIO_DATA = {
       stack: ["Trading", "Docs", "GitHub"],
       categories: ["all", "experiments"],
       codeUrl: "https://github.com/DURGAPRASADPASULA/Trade-biginerr",
-      year: "2026",
-    },
-    {
-      number: "03",
-      title: "JAPMAL-WEB.IN",
-      repoName: "japmal-web.in",
-      meta: "WEB PROJECT  |  GITHUB  |  NOV 2026",
-      summary:
-        "Dedicated web repository created for the japmal-web.in digital web project.",
-      bullets: [
-        "Initialized and versioned in public GitHub workflow",
-        "Structured for web deployment and feature expansion",
-        "Maintained under DURGAPRASADPASULA GitHub account",
-      ],
-      stack: ["Web", "Git", "GitHub"],
-      categories: ["all", "experiments"],
-      codeUrl: "https://github.com/DURGAPRASADPASULA/japmal-web.in",
       year: "2026",
     },
     {
@@ -169,7 +170,7 @@ export const PORTFOLIO_DATA = {
   trackRecord: {
     featuredMetric: "05.",
     featuredCaption:
-      "Featured GitHub repositories—including AgriVeda deployed live on Vercel with TypeScript & Gemini AI during my 1st year at Malla Reddy University.",
+      "Featured GitHub repositories—including AgriVeda and Vanamala (japmal-web.in) deployed live on Vercel during my 1st year at Malla Reddy University.",
     items: [
       {
         title: "Malla Reddy University — B.Tech CSE",
@@ -182,8 +183,8 @@ export const PORTFOLIO_DATA = {
         badge: "'09",
       },
       {
-        title: "Live Production Deployment",
-        subtitle: "AGRIVEDA  |  DEPLOYED LIVE ON VERCEL",
+        title: "Live Production Deployments",
+        subtitle: "JAPMAL-WEB.IN & AGRIVEDA  |  LIVE ON VERCEL",
         badge: "LIVE",
       },
       {
@@ -193,7 +194,7 @@ export const PORTFOLIO_DATA = {
       },
       {
         title: "Open Source & GitHub",
-        subtitle: "GITHUB.COM/DURGAPRASADPASULA  |  BUILDING IN PUBLIC",
+        subtitle: "GITHUB.COM/DURGAPRASADPASULA  |  AUTO-SYNCED",
         badge: "2026",
       },
     ] satisfies TrackRecordItem[],
