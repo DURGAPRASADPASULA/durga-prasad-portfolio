@@ -19,6 +19,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { RevealFrame } from "./RevealFrame";
 import { useAgents } from "./AgentContext";
 import { AgentTypeText } from "./AgentTypeText";
+import { soundEngine } from "@/lib/soundEngine";
 
 const CLUSTER_CURSORS = [
   { name: "Ship", color: "#F04A23", textDark: false, pos: "top-2 left-6" },
@@ -49,10 +50,12 @@ export function ContactFooterSection() {
   const copyText = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
+      soundEngine.playChime("complete");
       setCopiedKey(label);
       notify(`Copied ${label}: ${value}`);
       window.setTimeout(() => setCopiedKey(null), 1800);
     } catch {
+      soundEngine.playUiClick();
       notify(`${label}: ${value}`);
     }
   };
@@ -110,7 +113,10 @@ export function ContactFooterSection() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => setContactOpen(true)}
+                  onClick={() => {
+                    soundEngine.playUiClick();
+                    setContactOpen(true);
+                  }}
                   className="inline-flex items-center gap-2 rounded-md bg-vermilion px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-vermilion-bright shadow-[0_6px_24px_rgba(240,74,35,0.35)]"
                 >
                   <span>EMAIL ME</span>
