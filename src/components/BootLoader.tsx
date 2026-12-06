@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Flame } from "lucide-react";
 import { useAgents } from "./AgentContext";
+import { soundEngine } from "@/lib/soundEngine";
 
 const STATUS_MESSAGES = [
   "BOOTING 12 AGENTS...",
@@ -18,6 +19,7 @@ export function BootLoader() {
     if (!booting) return;
     const interval = window.setInterval(() => {
       setMsgIndex((prev) => (prev + 1) % STATUS_MESSAGES.length);
+      soundEngine.playBootTick();
     }, 520);
     return () => window.clearInterval(interval);
   }, [booting]);
