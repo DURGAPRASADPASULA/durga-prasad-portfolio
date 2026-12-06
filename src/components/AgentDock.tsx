@@ -104,7 +104,7 @@ export function AgentDock() {
             <VolumeX className="h-3.5 w-3.5" />
           )}
           <span className="hidden md:inline">
-            {soundEnabled ? "SFX" : "MUTE"}
+            {!soundEnabled ? "MUTE" : audioUnlocked ? "SFX" : "ENABLE SFX"}
           </span>
         </button>
 
