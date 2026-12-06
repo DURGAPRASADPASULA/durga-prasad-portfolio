@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useAgents } from "./AgentContext";
+import { soundEngine } from "@/lib/soundEngine";
 
 interface AgentRevealMediaProps {
   children: React.ReactNode;
@@ -78,7 +79,10 @@ export function AgentRevealMedia({
         if (!startDelayDone) setBadgeVisible(true);
         const next = Math.min(100, progress + stepPct);
         setProgress(next);
-        if (next >= 100) {
+        if (next < 100) {
+          soundEngine.playScanPulse(next);
+        } else {
+          soundEngine.playChime("complete");
           window.setTimeout(() => setBadgeVisible(false), 450);
         }
       },
