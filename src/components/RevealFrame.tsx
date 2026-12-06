@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useAgents } from "./AgentContext";
+import { soundEngine } from "@/lib/soundEngine";
 
 interface RevealFrameProps {
   children: React.ReactNode;
@@ -38,6 +39,7 @@ export function RevealFrame({
               setRevealed(true);
               if (agentsEnabled) {
                 setShowWireframe(true);
+                soundEngine.playFrameSnap();
                 hideTimer = window.setTimeout(
                   () => setShowWireframe(false),
                   1100
