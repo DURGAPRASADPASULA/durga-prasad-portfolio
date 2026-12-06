@@ -10,6 +10,7 @@ import {
 import { RevealFrame } from "./RevealFrame";
 import { AgentTypeText } from "./AgentTypeText";
 import { useAgents } from "./AgentContext";
+import { soundEngine } from "@/lib/soundEngine";
 
 const FILTER_META: { id: ProjectCategory; label: string }[] = [
   { id: "all", label: "ALL" },
@@ -125,7 +126,10 @@ export function SelectedWorkSection() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setFilter(item.id)}
+                  onClick={() => {
+                    soundEngine.playUiClick();
+                    setFilter(item.id);
+                  }}
                   className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
                     active
                       ? "bg-vermilion text-white"
@@ -246,7 +250,10 @@ export function SelectedWorkSection() {
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => {
+                        soundEngine.playUiClick();
+                        setSelectedProject(project);
+                      }}
                       className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400 transition-colors hover:text-white"
                     >
                       <Eye className="h-3.5 w-3.5" />
