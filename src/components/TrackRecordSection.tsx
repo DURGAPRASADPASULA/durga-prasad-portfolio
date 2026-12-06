@@ -4,8 +4,20 @@ import React from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { RevealFrame } from "./RevealFrame";
 import { AgentTypeText } from "./AgentTypeText";
+import { useAgents } from "./AgentContext";
 
 export function TrackRecordSection() {
+  const { projects } = useAgents();
+  const liveTitles = projects
+    .filter((p) => Boolean(p.liveUrl))
+    .map((p) => p.repoName.toUpperCase())
+    .join(" & ");
+
+  const trackItems = PORTFOLIO_DATA.trackRecord.items.map((item) =>
+    item.badge === "LIVE" && liveTitles
+      ? { ...item, subtitle: `${liveTitles}  |  DEPLOYED LIVE ON VERCEL` }
+      : item
+  );
   return (
     <section
       id="about"
@@ -44,7 +56,7 @@ export function TrackRecordSection() {
 
               <div className="mt-8">
                 <div className="font-display text-7xl sm:text-8xl leading-none text-vermilion">
-                  {PORTFOLIO_DATA.trackRecord.featuredMetric}
+                  {`${String(projects.length).padStart(2, "0")}.`}
                 </div>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-400">
                   <AgentTypeText
@@ -66,7 +78,7 @@ export function TrackRecordSection() {
           <div className="lg:col-span-7 flex flex-col justify-center">
             <RevealFrame tag="TIMELINE_ROWS" agentName="Verify" delayMs={120}>
               <div className="divide-y divide-white/10 border-y border-white/10">
-                {PORTFOLIO_DATA.trackRecord.items.map((item) => (
+                {trackItems.map((item) => (
                   <div
                     key={item.title}
                     className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded"

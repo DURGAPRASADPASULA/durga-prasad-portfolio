@@ -1,6 +1,45 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  PORTFOLIO_DATA,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/portfolio";
+
+interface GitHubRepoApiItem {
+  name: string;
+  description: string | null;
+  language: string | null;
+  homepage: string | null;
+  html_url: string;
+  default_branch?: string;
+  topics?: string[];
+  updated_at: string;
+  private?: boolean;
+}
+
+const HIDDEN_REPOS = new Set([
+  "PASULA-DURGA-PRASAD-",
+  "durga-prasad-portfolio",
+]);
+
+function normalizeUrl(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
 
 interface AgentContextValue {
   booting: boolean;
@@ -8,12 +47,15 @@ interface AgentContextValue {
   agentsEnabled: boolean;
   agentsPaused: boolean;
   toastMessage: string | null;
+  projects: ProjectItem[];
+  syncStatus: "static" | "syncing" | "synced";
   finishBoot: () => void;
   replayBoot: () => void;
   toggleAgents: () => void;
   togglePause: () => void;
   stopAgents: () => void;
   notify: (message: string) => void;
+  syncGitHubProjects: (showToast?: boolean) => Promise<void>;
 }
 
 const AgentContext = createContext<AgentContextValue | null>(null);
@@ -24,6 +66,12 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
   const [agentsEnabled, setAgentsEnabled] = useState(true);
   const [agentsPaused, setAgentsPaused] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [projects, setProjects] = useState<ProjectItem[]>(
+    PORTFOLIO_DATA.projects
+  );
+  const [syncStatus, setSyncStatus] = useState<"static" | "syncing" | "synced">(
+    "static"
+  );
   const toastTimerRef = useRef<number | null>(null);
   const bootTimerRef = useRef<number | null>(null);
 
@@ -34,21 +82,166 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
     }, 1450);
   };
 
-  useEffect(() => {
-    scheduleBootEnd();
-    return () => {
-      if (bootTimerRef.current) window.clearTimeout(bootTimerRef.current);
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
-
-  const notify = (message: string) => {
+  const notify = useCallback((message: string) => {
     setToastMessage(message);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
     }, 2600);
-  };
+  }, []);
+
+  const syncGitHubProjects = useCallback(
+    async (showToast = false) => {
+      setSyncStatus("syncing");
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${PORTFOLIO_DATA.contact.githubHandle}/repos?per_page=100&sort=updated`,
+          { cache: "no-store" }
+        );
+        if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+        const repos = (await res.json()) as GitHubRepoApiItem[];
+        if (!Array.isArray(repos)) throw new Error("Unexpected GitHub response");
+
+        const curatedByRepo = new Map(
+          PORTFOLIO_DATA.projects.map((p) => [p.repoName.toLowerCase(), p])
+        );
+
+        const visibleRepos = repos.filter(
+          (r) => !r.private && !HIDDEN_REPOS.has(r.name)
+        );
+
+        // Enrich any new repo missing a clear description via metadata.json if present
+        const enrichedMeta = new Map<
+          string,
+          { name?: string; description?: string }
+        >();
+        await Promise.allSettled(
+          visibleRepos.map(async (repo) => {
+            const curated = curatedByRepo.get(repo.name.toLowerCase());
+            const needsMeta =
+              !curated && (!repo.description || repo.description.trim().length <= 3);
+            if (!needsMeta) return;
+            try {
+              const branch = repo.default_branch || "main";
+              const metaRes = await fetch(
+                `https://raw.githubusercontent.com/${PORTFOLIO_DATA.contact.githubHandle}/${repo.name}/${branch}/metadata.json`
+              );
+              if (metaRes.ok) {
+                const metaJson = (await metaRes.json()) as {
+                  name?: string;
+                  description?: string;
+                };
+                enrichedMeta.set(repo.name.toLowerCase(), metaJson);
+              }
+            } catch {
+              // metadata.json is optional
+            }
+          })
+        );
+
+        const merged: ProjectItem[] = visibleRepos.map((repo, idx) => {
+          const curated = curatedByRepo.get(repo.name.toLowerCase());
+          const liveUrl = normalizeUrl(repo.homepage) ?? curated?.liveUrl;
+          const year = repo.updated_at
+            ? new Date(repo.updated_at).getFullYear().toString()
+            : curated?.year || "2026";
+
+          const baseStack = curated ? [...curated.stack] : [];
+          if (repo.language && !baseStack.includes(repo.language)) {
+            baseStack.unshift(repo.language);
+          }
+          if (repo.topics) {
+            for (const topic of repo.topics) {
+              if (!baseStack.includes(topic) && baseStack.length < 5) {
+                baseStack.push(topic);
+              }
+            }
+          }
+          if (baseStack.length === 0) baseStack.push("GitHub");
+
+          const isTypeScript =
+            repo.language === "TypeScript" ||
+            baseStack.some((t) => t.toLowerCase() === "typescript");
+
+          const cats = new Set<ProjectCategory>(["all"]);
+          if (liveUrl) cats.add("live");
+          if (isTypeScript) cats.add("typescript");
+          if (!liveUrl && !isTypeScript) cats.add("experiments");
+
+          const extraMeta = enrichedMeta.get(repo.name.toLowerCase());
+          const cleanDesc =
+            repo.description && repo.description.trim().length > 3
+              ? repo.description.trim()
+              : undefined;
+
+          if (curated) {
+            return {
+              ...curated,
+              number: String(idx + 1).padStart(2, "0"),
+              liveUrl,
+              codeUrl: repo.html_url || curated.codeUrl,
+              year,
+              stack: baseStack.slice(0, 5),
+              categories: Array.from(cats),
+              meta: liveUrl
+                ? curated.meta.includes("VERCEL LIVE")
+                  ? curated.meta
+                  : `${repo.language ? repo.language.toUpperCase() : "WEB"}  |  LIVE DEPLOY  |  ${year}`
+                : curated.meta,
+            };
+          }
+
+          const title = (extraMeta?.name || repo.name).toUpperCase();
+          const summary =
+            extraMeta?.description ||
+            cleanDesc ||
+            `Public GitHub repository ${repo.name} synced automatically from github.com/${PORTFOLIO_DATA.contact.githubHandle}.`;
+
+          return {
+            number: String(idx + 1).padStart(2, "0"),
+            title,
+            repoName: repo.name,
+            meta: `${repo.language ? repo.language.toUpperCase() : "GITHUB REPO"}  |  ${liveUrl ? "LIVE DEPLOY" : "GITHUB"}  |  ${year}`,
+            summary,
+            bullets: [
+              `Automatically synced from github.com/${PORTFOLIO_DATA.contact.githubHandle}/${repo.name}`,
+              liveUrl
+                ? `Live deployment active at ${liveUrl.replace(/^https?:\/\//, "")}`
+                : `Primary stack: ${baseStack.join(", ")}`,
+            ],
+            stack: baseStack.slice(0, 5),
+            categories: Array.from(cats),
+            liveUrl,
+            codeUrl: repo.html_url,
+            year,
+          };
+        });
+
+        if (merged.length > 0) {
+          setProjects(merged);
+        }
+        setSyncStatus("synced");
+        if (showToast) {
+          notify(`Synced ${merged.length} repositories from GitHub`);
+        }
+      } catch {
+        setSyncStatus("static");
+        if (showToast) {
+          notify("Showing cached GitHub projects");
+        }
+      }
+    },
+    [notify]
+  );
+
+  useEffect(() => {
+    scheduleBootEnd();
+    syncGitHubProjects(false);
+    return () => {
+      if (bootTimerRef.current) window.clearTimeout(bootTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, [syncGitHubProjects]);
 
   const finishBoot = () => setBooting(false);
 
@@ -103,12 +296,15 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
         agentsEnabled,
         agentsPaused,
         toastMessage,
+        projects,
+        syncStatus,
         finishBoot,
         replayBoot,
         toggleAgents,
         togglePause,
         stopAgents,
         notify,
+        syncGitHubProjects,
       }}
     >
       {children}

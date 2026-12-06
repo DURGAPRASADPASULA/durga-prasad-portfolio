@@ -6,8 +6,22 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { RevealFrame } from "./RevealFrame";
 import { AgentTypeText } from "./AgentTypeText";
 import { AgentRevealMedia } from "./AgentRevealMedia";
+import { useAgents } from "./AgentContext";
 
 export function HeroSection() {
+  const { projects } = useAgents();
+  const liveCount = projects.filter((p) => Boolean(p.liveUrl)).length;
+  const heroStats = [
+    {
+      value: String(projects.length).padStart(2, "0"),
+      label: "FEATURED REPOS",
+    },
+    {
+      value: String(liveCount).padStart(2, "0"),
+      label: "LIVE ON VERCEL",
+    },
+    PORTFOLIO_DATA.heroStats[2],
+  ];
   return (
     <section
       id="home"
@@ -158,7 +172,7 @@ export function HeroSection() {
 
           {/* Right column: Stacked vermilion stats */}
           <div className="lg:col-span-2 flex flex-row justify-between gap-6 lg:flex-col lg:items-end lg:justify-end lg:gap-8 lg:pb-6">
-            {PORTFOLIO_DATA.heroStats.map((stat, i) => (
+            {heroStats.map((stat, i) => (
               <RevealFrame
                 key={stat.label}
                 tag={`STAT_0${i + 1}`}

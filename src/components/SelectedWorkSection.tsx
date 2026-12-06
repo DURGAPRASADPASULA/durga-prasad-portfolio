@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Eye, Github, Globe, X } from "lucide-react";
+import { ArrowUpRight, Eye, Github, Globe, RefreshCw, X } from "lucide-react";
 import {
   PORTFOLIO_DATA,
   type ProjectCategory,
@@ -9,6 +9,7 @@ import {
 } from "@/data/portfolio";
 import { RevealFrame } from "./RevealFrame";
 import { AgentTypeText } from "./AgentTypeText";
+import { useAgents } from "./AgentContext";
 
 const FILTER_META: { id: ProjectCategory; label: string }[] = [
   { id: "all", label: "ALL" },
@@ -17,21 +18,29 @@ const FILTER_META: { id: ProjectCategory; label: string }[] = [
   { id: "experiments", label: "EXPERIMENTS" },
 ];
 
-const FILTERS = FILTER_META.map((f) => ({
-  ...f,
-  label: `${f.label} (${
-    PORTFOLIO_DATA.projects.filter((p) => p.categories.some((c) => c === f.id))
-      .length
-  })`,
-}));
-
 export function SelectedWorkSection() {
+  const { projects, syncStatus, syncGitHubProjects } = useAgents();
   const [filter, setFilter] = useState<ProjectCategory>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
 
-  const visibleProjects = PORTFOLIO_DATA.projects.filter((p) =>
+  const liveCount = projects.filter((p) => Boolean(p.liveUrl)).length;
+
+  const filters = FILTER_META.map((f) => ({
+    ...f,
+    label: `${f.label} (${
+      projects.filter((p) => p.categories.some((c) => c === f.id)).length
+    })`,
+  }));
+
+  const workStats = [
+    { value: `${String(projects.length).padStart(2, "0")}.`, label: "GitHub Projects" },
+    { value: `${String(liveCount).padStart(2, "0")}.`, label: "Live on Vercel" },
+    PORTFOLIO_DATA.workStats[2],
+  ];
+
+  const visibleProjects = projects.filter((p) =>
     p.categories.some((c) => c === filter)
   );
 
@@ -86,7 +95,7 @@ export function SelectedWorkSection() {
               </p>
 
               <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
-                {PORTFOLIO_DATA.workStats.map((stat) => (
+                {workStats.map((stat) => (
                   <div key={stat.label}>
                     <div className="font-display text-3xl sm:text-4xl leading-none text-vermilion">
                       {stat.value}
@@ -101,10 +110,14 @@ export function SelectedWorkSection() {
           </div>
         </RevealFrame>
 
-        {/* Working category filter bar */}
+        {/* Working category filter bar + live GitHub sync indicator */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-            {FILTERS.map((item) => {
+          <div
+            className="flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Filter projects"
+          >
+            {filters.map((item) => {
               const active = filter === item.id;
               return (
                 <button
@@ -125,19 +138,45 @@ export function SelectedWorkSection() {
             })}
           </div>
 
-          <a
-            href={PORTFOLIO_DATA.contact.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 hover:text-vermilion transition-colors"
-          >
-            <Github className="h-3.5 w-3.5" />
-            <span>ALL REPOS ON GITHUB</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => syncGitHubProjects(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0D0D0D] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-300 transition-colors hover:border-emerald-400/50 hover:text-white"
+              title="Refresh repositories from GitHub"
+            >
+              <RefreshCw
+                className={`h-3 w-3 ${
+                  syncStatus === "syncing"
+                    ? "animate-spin text-vermilion"
+                    : syncStatus === "synced"
+                    ? "text-emerald-400"
+                    : "text-neutral-400"
+                }`}
+              />
+              <span>
+                {syncStatus === "syncing"
+                  ? "SYNCING GITHUB..."
+                  : syncStatus === "synced"
+                  ? "GITHUB AUTO-SYNCED"
+                  : "SYNC GITHUB"}
+              </span>
+            </button>
+
+            <a
+              href={PORTFOLIO_DATA.contact.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 hover:text-vermilion transition-colors"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span>ALL REPOS ON GITHUB</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
-        {/* 2x3 Project Grid */}
+        {/* Dynamic Project Grid */}
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-x-12 lg:gap-y-12">
           {visibleProjects.map((project, index) => (
             <RevealFrame
