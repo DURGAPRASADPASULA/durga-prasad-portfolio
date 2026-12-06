@@ -86,6 +86,9 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
     if (bootTimerRef.current) window.clearTimeout(bootTimerRef.current);
     bootTimerRef.current = window.setTimeout(() => {
       setBooting(false);
+      if (soundEngine.isReady()) {
+        soundEngine.playChime("boot");
+      }
     }, 1450);
   };
 
@@ -280,7 +283,21 @@ export function AgentProvider({ children }: { children: React.ReactNode }) {
 
   const toggleSound = () => {
     soundEngine.unlock();
+    const wasLocked = !audioUnlocked;
     setAudioUnlocked(true);
+
+    if (wasLocked && soundEnabled) {
+      soundEngine.setMuted(false);
+      soundEngine.playChime("boot");
+      setAgentsEnabled(true);
+      setAgentsPaused(false);
+      setBootCycle((prev) => prev + 1);
+      setBooting(true);
+      scheduleBootEnd();
+      notify("Sound synced — replaying agents");
+      return;
+    }
+
     setSoundEnabled((prev) => {
       const next = !prev;
       soundEngine.setMuted(!next);
