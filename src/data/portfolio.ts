@@ -50,14 +50,14 @@ export const PORTFOLIO_DATA = {
   portraitSrc: "/portrait.png",
   heroStats: [
     { value: "05", label: "FEATURED REPOS" },
-    { value: "02", label: "LIVE ON VERCEL" },
+    { value: "03", label: "LIVE ON VERCEL" },
     { value: "1ST", label: "YEAR B.TECH CSE" },
   ],
   workIntro:
-    "Projects synced automatically from my GitHub—including live production deployments on Vercel like AgriVeda and Vanamala (japmal-web.in) alongside web and AI builds.",
+    "Projects synced automatically from my GitHub—including live production deployments on Vercel like AgriVeda, Vanamala (japmal-web.in), and Trade-Biginerr.",
   workStats: [
     { value: "05.", label: "GitHub Projects" },
-    { value: "02.", label: "Live on Vercel" },
+    { value: "03.", label: "Live on Vercel" },
     { value: "03.", label: "Coding Platforms" },
   ],
   projects: [
@@ -100,18 +100,19 @@ export const PORTFOLIO_DATA = {
     {
       number: "03",
       title: "TRADE-BIGINERR",
-      repoName: "Trade-biginerr",
-      meta: "LEARNING RESOURCE  |  GITHUB  |  NOV 2026",
+      repoName: "trade-biginerr-app",
+      meta: "TRADING ACADEMY + SIMULATOR  |  VERCEL LIVE  |  DEC 2026",
       summary:
-        "A dedicated beginner-friendly trading knowledge and starter repository designed for newcomers learning market fundamentals.",
+        "Interactive beginner trading academy featuring a ₹1,00,000 virtual paper-trading sandbox, SVG candlestick charts, position-size risk calculator, 6 modules, and a quiz.",
       bullets: [
-        "Created as a structured starting point for trading beginners",
-        "Hosted publicly on GitHub for open access and iteration",
-        "Part of active late-2026 repository builds",
+        "Built with React 19, TypeScript, Vite, and Tailwind CSS",
+        "Includes simulated live candlestick chart, Buy/Sell order ticket & P&L tracking",
+        "Deployed live on Vercel at trade-biginerr.vercel.app",
       ],
-      stack: ["Trading", "Docs", "GitHub"],
-      categories: ["all", "experiments"],
-      codeUrl: "https://github.com/DURGAPRASADPASULA/Trade-biginerr",
+      stack: ["TypeScript", "React 19", "Vite", "Tailwind CSS", "Vercel"],
+      categories: ["all", "live", "typescript"],
+      liveUrl: "https://trade-biginerr.vercel.app",
+      codeUrl: "https://github.com/DURGAPRASADPASULA/trade-biginerr-app",
       year: "2026",
     },
     {
