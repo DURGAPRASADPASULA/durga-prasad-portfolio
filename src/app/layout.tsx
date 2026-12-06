@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "Pasula Durga Prasad — B.Tech CSE Portfolio",
   description:
     "Agentic Build portfolio for Pasula Durga Prasad, B.Tech CSE 1st Year Student.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -15,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
