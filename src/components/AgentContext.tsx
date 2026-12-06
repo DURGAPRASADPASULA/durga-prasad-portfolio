@@ -29,6 +29,7 @@ interface GitHubRepoApiItem {
 const HIDDEN_REPOS = new Set([
   "PASULA-DURGA-PRASAD-",
   "durga-prasad-portfolio",
+  "Trade-biginerr",
 ]);
 
 function normalizeUrl(raw?: string | null): string | undefined {
