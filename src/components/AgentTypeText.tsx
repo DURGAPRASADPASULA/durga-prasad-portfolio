@@ -26,9 +26,10 @@ export function AgentTypeText({
   delayMs = 0,
   speedMs = 24,
   stepChars = 1,
+  soundVariant,
   className = "",
   showOutline = true,
-}: AgentTypeTextProps) {
+}: AgentTypeTextProps & { soundVariant?: "display" | "body" | "accent" }) {
   const { booting, bootCycle, agentsEnabled, agentsPaused } = useAgents();
   const containerRef = useRef<HTMLSpanElement>(null);
   const [inView, setInView] = useState(false);
@@ -76,11 +77,21 @@ export function AgentTypeText({
 
     const wait = charCount === 0 ? delayMs : speedMs;
     const timer = window.setTimeout(() => {
-      if (charCount === 0) setBadgeVisible(true);
+      if (charCount === 0) {
+        setBadgeVisible(true);
+        if (showOutline) soundEngine.playFrameSnap();
+      }
       const next = Math.min(text.length, charCount + stepChars);
       const chunk = text.slice(charCount, next);
       if (chunk.trim().length > 0) {
-        soundEngine.playTypeKey();
+        const inferredVariant =
+          soundVariant ??
+          (agent === "Typeset" || agent === "Ship"
+            ? "display"
+            : agent === "Palette" || agent === "Scout"
+            ? "accent"
+            : "body");
+        soundEngine.playTypeKey(inferredVariant);
       }
       setCharCount(next);
       if (next >= text.length) {
