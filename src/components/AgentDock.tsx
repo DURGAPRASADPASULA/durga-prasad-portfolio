@@ -1,15 +1,26 @@
 "use client";
 
 import React from "react";
-import { Pause, Play, Power, RotateCcw, Sparkles } from "lucide-react";
+import {
+  Pause,
+  Play,
+  Power,
+  RotateCcw,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { useAgents } from "./AgentContext";
 
 export function AgentDock() {
   const {
     agentsEnabled,
     agentsPaused,
+    soundEnabled,
+    audioUnlocked,
     toggleAgents,
     togglePause,
+    toggleSound,
     stopAgents,
     replayBoot,
   } = useAgents();
@@ -61,10 +72,40 @@ export function AgentDock() {
           type="button"
           onClick={replayBoot}
           aria-label="Replay boot sequence"
-          title="Replay boot sequence"
+          title="Replay boot & sound"
           className="flex h-6 w-6 items-center justify-center rounded-full text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
         >
           <RotateCcw className="h-3 w-3" />
+        </button>
+
+        {/* Sound toggle */}
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+          title={
+            !soundEnabled
+              ? "Enable sound effects"
+              : audioUnlocked
+              ? "SFX Active — Click to mute"
+              : "Click to unlock typing & agent SFX"
+          }
+          className={`flex h-6 items-center gap-1 rounded-full px-1.5 font-mono text-[9px] tracking-wider transition-colors hover:bg-white/10 ${
+            soundEnabled
+              ? audioUnlocked
+                ? "text-emerald-400"
+                : "text-amber-300 animate-pulse"
+              : "text-neutral-500"
+          }`}
+        >
+          {soundEnabled ? (
+            <Volume2 className="h-3.5 w-3.5" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5" />
+          )}
+          <span className="hidden md:inline">
+            {soundEnabled ? "SFX" : "MUTE"}
+          </span>
         </button>
 
         {/* Toggle label */}
