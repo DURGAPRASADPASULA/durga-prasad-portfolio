@@ -78,8 +78,8 @@ export function ContactFooterSection() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <RevealFrame tag="CONTACT_FOOTER" agentName="Ship">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left: Headline + CTA */}
-            <div className="lg:col-span-4">
+            {/* Left: Frosted Glass Headline + CTA */}
+            <div className="glass-panel lg:col-span-4 rounded-3xl p-6 sm:p-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-vermilion">
                 CONTACT
               </p>
@@ -106,7 +106,7 @@ export function ContactFooterSection() {
                 </span>
               </h2>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-300">
                 {PORTFOLIO_DATA.contact.subtitle}
               </p>
 
@@ -117,7 +117,7 @@ export function ContactFooterSection() {
                     soundEngine.playUiClick();
                     setContactOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 rounded-md bg-vermilion px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-vermilion-bright shadow-[0_6px_24px_rgba(240,74,35,0.35)]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-vermilion px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-vermilion-bright shadow-[0_8px_28px_rgba(240,74,35,0.45)]"
                 >
                   <span>EMAIL ME</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export function ContactFooterSection() {
                     copyText(PORTFOLIO_DATA.contact.phone, "MOBILE");
                     window.location.href = `tel:${PORTFOLIO_DATA.contact.phone}`;
                   }}
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-black/50 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-vermilion/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-100 backdrop-blur-md transition-all hover:border-vermilion/60 hover:bg-white/[0.12] hover:text-white"
                 >
                   <Phone className="h-3.5 w-3.5 text-vermilion" />
                   <span>CALL</span>
@@ -159,7 +159,7 @@ export function ContactFooterSection() {
                 return (
                   <div
                     key={item.label}
-                    className="group flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#0C0C0C] p-3 transition-colors hover:border-vermilion/45 hover:bg-white/[0.03]"
+                    className="glass-card group flex items-center justify-between gap-2 rounded-xl p-3.5 transition-all hover:border-vermilion/50 hover:bg-white/[0.08]"
                   >
                     <a
                       href={item.href}
@@ -167,7 +167,7 @@ export function ContactFooterSection() {
                       rel={isExternal ? "noreferrer" : undefined}
                       className="flex min-w-0 flex-1 items-start gap-3"
                     >
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-neutral-300 group-hover:border-vermilion/40 group-hover:text-vermilion transition-colors">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-neutral-200 group-hover:border-vermilion/50 group-hover:text-vermilion transition-colors">
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
@@ -209,7 +209,7 @@ export function ContactFooterSection() {
                 </h3>
               </div>
 
-              <div className="relative mt-6 flex h-36 w-64 items-center justify-center rounded-xl border border-white/10 bg-[#0C0C0C]">
+              <div className="glass-card relative mt-6 flex h-36 w-64 items-center justify-center rounded-2xl">
                 {CLUSTER_CURSORS.map((c, idx) => (
                   <span
                     key={c.name}
@@ -251,11 +251,11 @@ export function ContactFooterSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="contact-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
           onClick={() => setContactOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-white/15 bg-[#0E0E0E] p-6 shadow-2xl"
+            className="glass-panel w-full max-w-md rounded-3xl p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
