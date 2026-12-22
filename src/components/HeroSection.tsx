@@ -40,9 +40,10 @@ export function HeroSection() {
       {/* Foreground 3-column hero layout */}
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-14 pt-12 sm:pt-20 lg:pt-24">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-6">
-          {/* Left column: Intro, Name, Role, Bio, CTA */}
+          {/* Left column: Frosted Glass Intro, Name, Role, Bio, CTA */}
           <div className="lg:col-span-5 relative z-20">
             <RevealFrame tag="HERO_COPY" agentName="Copy">
+              <div className="glass-panel rounded-3xl p-6 sm:p-8">
               <p className="font-script text-3xl sm:text-4xl text-white/95 -mb-1">
                 <AgentTypeText
                   text={PORTFOLIO_DATA.greeting}
@@ -109,7 +110,7 @@ export function HeroSection() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 rounded-md bg-vermilion px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-vermilion-bright hover:translate-y-[-1px] shadow-[0_6px_24px_rgba(240,74,35,0.35)]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-vermilion px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-vermilion-bright hover:translate-y-[-1px] shadow-[0_8px_28px_rgba(240,74,35,0.45)]"
                 >
                   <span>{PORTFOLIO_DATA.ctaText}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -119,7 +120,7 @@ export function HeroSection() {
                   href={PORTFOLIO_DATA.contact.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-black/50 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-white/35 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-100 backdrop-blur-md transition-all hover:border-white/40 hover:bg-white/[0.12] hover:text-white"
                 >
                   GITHUB
                 </a>
@@ -128,15 +129,16 @@ export function HeroSection() {
                   href={PORTFOLIO_DATA.contact.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-black/50 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-vermilion/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-100 backdrop-blur-md transition-all hover:border-vermilion/60 hover:bg-white/[0.12] hover:text-white"
                 >
                   INSTAGRAM
                 </a>
               </div>
 
-              <p className="mt-6 font-mono text-[10px] tracking-[0.2em] text-neutral-500 uppercase">
+              <p className="mt-6 font-mono text-[10px] tracking-[0.2em] text-neutral-400 uppercase">
                 {PORTFOLIO_DATA.availability}
               </p>
+              </div>
             </RevealFrame>
           </div>
 
@@ -170,8 +172,8 @@ export function HeroSection() {
             </AgentRevealMedia>
           </div>
 
-          {/* Right column: Stacked vermilion stats */}
-          <div className="lg:col-span-2 flex flex-row justify-between gap-6 lg:flex-col lg:items-end lg:justify-end lg:gap-8 lg:pb-6">
+          {/* Right column: Stacked frosted glass stat cards */}
+          <div className="lg:col-span-2 flex flex-row justify-between gap-4 lg:flex-col lg:items-end lg:justify-end lg:gap-4 lg:pb-2">
             {heroStats.map((stat, i) => (
               <RevealFrame
                 key={stat.label}
@@ -179,7 +181,7 @@ export function HeroSection() {
                 agentName="Palette"
                 delayMs={150 + i * 80}
               >
-                <div className="text-left lg:text-right">
+                <div className="glass-card rounded-2xl px-4 py-3 text-left lg:text-right lg:min-w-[146px]">
                   <div className="font-display text-4xl sm:text-5xl leading-none text-vermilion">
                     <AgentTypeText
                       text={stat.value}
@@ -192,7 +194,7 @@ export function HeroSection() {
                       showOutline={false}
                     />
                   </div>
-                  <div className="mt-1 font-mono text-[10px] tracking-[0.18em] text-neutral-400 uppercase">
+                  <div className="mt-1 font-mono text-[10px] tracking-[0.18em] text-neutral-300 uppercase">
                     {stat.label}
                   </div>
                 </div>
