@@ -28,6 +28,7 @@ export function TrackRecordSection() {
           {/* Left column: Track Record headline + big featured metric */}
           <div className="lg:col-span-5">
             <RevealFrame tag="TRACK_RECORD" agentName="Scout">
+              <div className="glass-panel rounded-3xl p-6 sm:p-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-vermilion">
                 TRACK RECORD
               </p>
@@ -58,7 +59,7 @@ export function TrackRecordSection() {
                 <div className="font-display text-7xl sm:text-8xl leading-none text-vermilion">
                   {`${String(projects.length).padStart(2, "0")}.`}
                 </div>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-400">
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-300">
                   <AgentTypeText
                     text={PORTFOLIO_DATA.trackRecord.featuredCaption}
                     agent="Copy"
@@ -71,17 +72,18 @@ export function TrackRecordSection() {
                   />
                 </p>
               </div>
+              </div>
             </RevealFrame>
           </div>
 
-          {/* Right column: Timeline rows with orange right-edge badges */}
+          {/* Right column: Timeline rows in frosted glass card */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <RevealFrame tag="TIMELINE_ROWS" agentName="Verify" delayMs={120}>
-              <div className="divide-y divide-white/10 border-y border-white/10">
+              <div className="glass-panel divide-y divide-white/10 rounded-3xl px-6 py-2 sm:px-8">
                 {trackItems.map((item) => (
                   <div
                     key={item.title}
-                    className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded"
+                    className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-white/[0.04] px-3 -mx-3 rounded-xl"
                   >
                     <div>
                       <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-vermilion transition-colors">
