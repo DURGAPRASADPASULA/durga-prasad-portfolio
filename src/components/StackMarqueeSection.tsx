@@ -10,7 +10,7 @@ export function StackMarqueeSection() {
   return (
     <section
       id="stack"
-      className="relative overflow-hidden border-b border-white/10 bg-[#0A0A0A] py-14 sm:py-16"
+      className="relative overflow-hidden border-y border-white/15 bg-white/[0.025] py-14 sm:py-16 backdrop-blur-xl"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <RevealFrame tag="TECH_MARQUEE" agentName="Motion">
@@ -25,7 +25,7 @@ export function StackMarqueeSection() {
         </RevealFrame>
       </div>
 
-      <div className="relative w-full overflow-hidden border-y border-white/10 py-6">
+      <div className="relative w-full overflow-hidden border-y border-white/15 bg-white/[0.03] py-6 backdrop-blur-md">
         <div className="animate-marquee flex items-center gap-8">
           {repeated.map((tool, index) => (
             <div key={`${tool}-${index}`} className="flex items-center gap-8">
