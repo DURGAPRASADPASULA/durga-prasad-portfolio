@@ -29,7 +29,7 @@ export function AgentDock() {
 
   return (
     <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
-      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#111111]/90 px-3 py-1.5 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
+      <div className="glass-pill flex items-center gap-2 rounded-full px-3 py-1.5">
         {/* Live status indicator */}
         <div className="flex items-center gap-2 px-1.5">
           <span
