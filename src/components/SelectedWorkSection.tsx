@@ -51,9 +51,9 @@ export function SelectedWorkSection() {
       className="relative border-b border-white/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        {/* Split header matching the reel's Selected Work section */}
+        {/* Split header matching the reel's Selected Work section in frosted glass */}
         <RevealFrame tag="WORK_HEADER" agentName="Layout">
-          <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="glass-panel grid grid-cols-1 gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-vermilion">
                 SELECTED WORK
@@ -130,10 +130,10 @@ export function SelectedWorkSection() {
                     soundEngine.playUiClick();
                     setFilter(item.id);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase transition-all ${
                     active
-                      ? "bg-vermilion text-white"
-                      : "border border-white/10 bg-[#0D0D0D] text-neutral-400 hover:border-white/25 hover:text-white"
+                      ? "bg-vermilion text-white shadow-[0_0_20px_rgba(240,74,35,0.45)]"
+                      : "glass-card text-neutral-300 hover:border-white/30 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -146,7 +146,7 @@ export function SelectedWorkSection() {
             <button
               type="button"
               onClick={() => syncGitHubProjects(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0D0D0D] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-300 transition-colors hover:border-emerald-400/50 hover:text-white"
+              className="glass-card inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-200 transition-all hover:border-emerald-400/50 hover:text-white"
               title="Refresh repositories from GitHub"
             >
               <RefreshCw
@@ -189,7 +189,7 @@ export function SelectedWorkSection() {
               agentName={index % 2 === 0 ? "Typeset" : "Grid"}
               delayMs={index * 70}
             >
-              <article className="group flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#0D0D0D] p-6 sm:p-8 transition-colors hover:border-vermilion/45">
+              <article className="glass-card group flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-vermilion/50 hover:bg-white/[0.08]">
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="font-display text-4xl sm:text-5xl leading-none text-vermilion">
@@ -240,7 +240,7 @@ export function SelectedWorkSection() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-neutral-300"
+                        className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] text-neutral-200 backdrop-blur-md"
                       >
                         {tech}
                       </span>
@@ -295,11 +295,11 @@ export function SelectedWorkSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-white/15 bg-[#0E0E0E] p-6 sm:p-8 shadow-2xl"
+            className="glass-panel w-full max-w-xl rounded-3xl p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
