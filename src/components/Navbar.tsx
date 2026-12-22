@@ -38,12 +38,12 @@ export function Navbar() {
     <header className="fixed top-5 left-1/2 z-40 -translate-x-1/2">
       <nav
         aria-label="Primary Navigation"
-        className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#121212]/85 px-2.5 py-1.5 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.65)]"
+        className="glass-pill flex items-center gap-1.5 rounded-full px-2.5 py-1.5"
       >
         <a
           href="#home"
           onClick={() => setActiveId("home")}
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-vermilion font-mono text-[11px] font-bold text-white tracking-tight transition-transform hover:scale-105"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-vermilion font-mono text-[11px] font-bold text-white tracking-tight shadow-[0_0_16px_rgba(240,74,35,0.55)] transition-transform hover:scale-105"
           title={PORTFOLIO_DATA.fullName}
         >
           {PORTFOLIO_DATA.monogram}
@@ -57,10 +57,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setActiveId(item.id)}
-                className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-full px-2.5 py-1 text-xs font-medium transition-all ${
                   active
-                    ? "bg-white/10 text-white"
-                    : "text-neutral-400 hover:bg-white/5 hover:text-white"
+                    ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                    : "text-neutral-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {item.label}
